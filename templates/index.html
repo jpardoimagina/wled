@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scala | LED Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="https://www.scala.com/favicon.ico">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <span class="brand">SCALA<span class="dot">.</span></span>
+            <span class="status-indicator" id="status-text">DISCONNECTED</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>DIGITAL LIGHTING<br><span class="highlight">MANAGEMENT</span></h1>
+            <p class="subtitle">ENTERPRISE-GRADE CONTROL FOR YOUR WLED SYSTEM.</p>
+        </section>
+
+        <div class="control-grid">
+            <!-- Power Card -->
+            <div class="card power-card" id="power-toggle">
+                <div class="card-content">
+                    <span class="label">POWER SYSTEM</span>
+                    <h2 id="power-state-text">OFF</h2>
+                </div>
+                <div class="card-action">
+                    <button class="btn btn-primary" id="power-btn">TOGGLE POWER</button>
+                </div>
+            </div>
+
+            <!-- Brightness Card -->
+            <div class="card brightness-card">
+                <div class="card-content">
+                    <span class="label">LUMINANCE LEVEL</span>
+                    <h2 id="brightness-val">0%</h2>
+                    <input type="range" id="brightness-slider" min="0" max="255" value="0">
+                </div>
+            </div>
+
+            <!-- Preset Card -->
+            <div class="card preset-card">
+                <div class="card-content">
+                    <span class="label">CONFIGURATION PRESET</span>
+                    <h2>WARM GREENISH</h2>
+                    <p>Optimized spectrum for ambient environments.</p>
+                </div>
+                <div class="card-action">
+                    <button class="btn btn-outline" id="preset-btn">APPLY PRESET</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SCALA DIGITAL SIGNAGE. POWERED BY ESP32 WLED INTERFACE.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
